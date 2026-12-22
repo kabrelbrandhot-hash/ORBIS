@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* 3 Theme Semantic Variable Architecture */
+:root,
+html[data-theme="jarvis"] {
+  --bg-canvas: #05060b;
+  --bg-surface: #0d101b;
+  --bg-surface-2: #121728;
+  --bg-header: rgba(5, 6, 11, 0.84);
+  --bg-nav: rgba(7, 9, 18, 0.94);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(99, 102, 241, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-text: #93c5fd;
+  --ambient-opacity: 0.38;
+  --ambient-grad: radial-gradient(circle, rgba(59, 130, 246, 0.55) 0%, rgba(124, 58, 237, 0.45) 55%, transparent 75%);
+  --cta-grad: linear-gradient(135deg, #3b82f6 0%, #6366f1 52%, #8b5cf6 100%);
+  --cta-shadow: 0 0 40px rgba(99, 102, 241, 0.65);
+  --orb-shell-grad: radial-gradient(circle at 30% 25%, #60a5fa 0%, #3b82f6 28%, #5b21b6 68%, #0f1024 100%);
+  --orb-conic: conic-gradient(from 0deg, rgba(56, 189, 248, 0.88), rgba(139, 92, 246, 0.92), rgba(37, 99, 235, 0.62), rgba(192, 132, 252, 0.88), rgba(56, 189, 248, 0.88));
+}
+
+html[data-theme="light"] {
+  --bg-canvas: #f4f7fc;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #eef3fb;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-nav: rgba(255, 255, 255, 0.96);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(37, 99, 235, 0.32);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-primary: #2563eb;
+  --accent-secondary: #3b82f6;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-text: #1d4ed8;
+  --ambient-opacity: 0.24;
+  --ambient-grad: radial-gradient(circle, rgba(59, 130, 246, 0.36) 0%, rgba(147, 197, 253, 0.22) 55%, transparent 75%);
+  --cta-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 58%, #60a5fa 100%);
+  --cta-shadow: 0 12px 32px -6px rgba(37, 99, 235, 0.48);
+  --orb-shell-grad: radial-gradient(circle at 30% 25%, #93c5fd 0%, #3b82f6 42%, #1d4ed8 80%, #1e3a8a 100%);
+  --orb-conic: conic-gradient(from 0deg, rgba(147, 197, 253, 0.9), rgba(37, 99, 235, 0.85), rgba(56, 189, 248, 0.72), rgba(96, 165, 250, 0.88), rgba(147, 197, 253, 0.9));
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #09090b;
+  --bg-surface: #141417;
+  --bg-surface-2: #1c1c21;
+  --bg-header: rgba(9, 9, 11, 0.88);
+  --bg-nav: rgba(12, 12, 15, 0.96);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(212, 212, 216, 0.3);
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --accent-primary: #52525b;
+  --accent-secondary: #a1a1aa;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --accent-text: #e4e4e7;
+  --ambient-opacity: 0.16;
+  --ambient-grad: radial-gradient(circle, rgba(161, 161, 170, 0.25) 0%, rgba(63, 63, 70, 0.18) 55%, transparent 75%);
+  --cta-grad: linear-gradient(135deg, #3f3f46 0%, #52525b 50%, #71717a 100%);
+  --cta-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.7);
+  --orb-shell-grad: radial-gradient(circle at 30% 25%, #d4d4d8 0%, #52525b 42%, #27272a 78%, #09090b 100%);
+  --orb-conic: conic-gradient(from 0deg, rgba(228, 228, 231, 0.55), rgba(113, 113, 122, 0.65), rgba(63, 63, 70, 0.55), rgba(161, 161, 170, 0.6), rgba(228, 228, 231, 0.55));
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Official-style Google Sign-In button */
+.gsi-material-button {
+  user-select: none;
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  height: 48px;
+  letter-spacing: 0.01em;
+  padding: 0 24px;
+  position: relative;
+  text-align: center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background-color 180ms ease;
+  box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.42);
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f8fafc;
+  box-shadow: 0 14px 36px -8px rgba(59, 130, 246, 0.58);
+  transform: translateY(-1px);
+}
+
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+/* Theme utility classes */
+.orbis-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.orbis-surface-2 {
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.orbis-cta {
+  background: var(--cta-grad);
+  box-shadow: var(--cta-shadow);
+}
+
+.orbis-input {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.orbis-input::placeholder {
+  color: var(--text-muted);
+}
+
+.orbis-input:focus {
+  outline: none;
+  border-color: var(--border-strong);
+}
+
+/* Luminous orb animations (compositor-only) */
+@keyframes orb-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes orb-spin-reverse {
+  from {
+    transform: rotate(360deg) scale(1.02);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.98);
+  }
+  to {
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-orb-spin {
+  animation: orb-spin 16s linear infinite;
+}
+
+.animate-orb-spin-fast {
+  animation: orb-spin 5.5s linear infinite;
+}
+
+.animate-orb-spin-reverse {
+  animation: orb-spin-reverse 12s linear infinite;
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-orb-ripple {
+  animation: orb-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-sheet-up {
+  animation: sheet-up 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-spin,
+  .animate-orb-spin-fast,
+  .animate-orb-spin-reverse,
+  .animate-orb-breathe,
+  .animate-orb-ripple,
+  .animate-sheet-up {
+    animation: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
